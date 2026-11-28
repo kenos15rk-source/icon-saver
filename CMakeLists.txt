@@ -1,15 +1,14 @@
-cmake_minimum_required(VERSION 3.25)
-project(IconSaver VERSION 1.0.0)
+cmake_minimum_required(VERSION 3.21)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(${PROJECT_NAME} SHARED src/main.cpp)
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
+project(IconSaver)
 
-# Принудительно подключаем SDK как подпроект, чтобы найти функцию setup_geode_mod
-if (NOT DEFINED ENV{GEODE_SDK})
-    message(FATAL_ERROR "GEODE_SDK environment variable is not set!")
-endif()
+# Ищем все .cpp файлы в папке src
+file(GLOB_RECURSE SOURCES "src/*.cpp")
 
-add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
+# Создаем библиотеку мода
+add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
-# Теперь функция точно доступна
-setup_geode_mod(${PROJECT_NAME})
+# Подключаем официальный шаблон Geode для сборки
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/Geode.cmake)
