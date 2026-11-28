@@ -1,15 +1,9 @@
-cmake_minimum_required(VERSION 3.21)
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+cmake_minimum_required(VERSION 3.25)
+project(IconSaver VERSION 1.0.0)
 
-project(IconSaver)
+add_library(${PROJECT_NAME} SHARED src/main.cpp)
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
 
-file(GLOB_RECURSE SOURCES "src/*.cpp")
-
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
-
-target_link_libraries(${PROJECT_NAME} PRIVATE Geode::Geode)
-
-if (NOT GEODE_SDK)
-    message(FATAL_ERROR "GEODE_SDK is not set!")
-endif()
+# Автоматически находит SDK и подключает Geode
+include($ENV{GEODE_SDK}/cmake/Geode.cmake)
+setup_geode_mod(${PROJECT_NAME})
