@@ -1,0 +1,9 @@
+﻿cmake_minimum_required(VERSION 3.21)
+project(IconSaver)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(${PROJECT_NAME} SHARED src/main.cpp)
+
+include(${GEODE_SDK}/cmake/Geode.cmake)
