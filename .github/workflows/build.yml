@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      # Скачиваем SDK напрямую с GitHub
+      # Скачиваем SDK вместе со всеми подмодулями (флаг --recursive)
       - name: Download Geode SDK
         run: |
           git clone --recursive https://github.com/geode-sdk/sdk.git ${{ github.workspace }}/geode-sdk
