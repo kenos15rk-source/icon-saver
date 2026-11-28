@@ -5,7 +5,21 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@main
+      
+      # Скачиваем SDK напрямую с GitHub
+      - name: Download Geode SDK
+        run: |
+          git clone --recursive https://github.com/geode-sdk/sdk.git ${{ github.workspace }}/geode-sdk
+          
+      # Собираем мод, передавая путь к SDK
+      - name: Build Mod
+        run: |
+          cmake -B build -DGEODE_SDK=${{ github.workspace }}/geode-sdk
+          cmake --build build --config RelWithDebInfo
+          
+      # Сохраняем готовый файл
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
         with:
-          combine: true
-          target: Win64
+          name: Build Output
+          path: build/*.geode
