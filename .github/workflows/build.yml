@@ -1,0 +1,16 @@
+name: Build Geode Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      matrix:
+        config:
+          - name: Windows
+            os: windows-latest
+    runs_on: ${{ matrix.config.os }}
+    steps:
+      - uses: action/checkout@v4
+      - uses: geode-sdk/build-mod@main
+        with:
+          combine: true
+          target: Win64
