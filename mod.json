@@ -1,12 +1,12 @@
-﻿﻿{
-    "geode": "v5.11.2",
+{
+    "geode": "v6.0.0",
     "gd": {
         "win": "2.2081",
         "android": "2.2081"
     },
-    "id": "deepseek.iconsaver",
+    "id": "kenos15rk.iconsaver",
     "name": "Icon Saver",
     "version": "v1.0.0",
-    "developer": "DeepSeek",
-    "description": "Сохраняет и загружает скин-сеты для GD 2.2081., создан нейросетью" 
+    "developer": "kenos15rk",
+    "description": "Saves and loads icon sets for GD 2.2081."
 }
